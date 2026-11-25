@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+gunicorn
+motor
+pydantic
+pydantic-settings
+python-dotenv
+ruff
+pytest
+httpx
+pytest-asyncio
