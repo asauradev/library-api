@@ -5,6 +5,8 @@ motor
 pydantic
 pydantic-settings
 python-dotenv
+jinja2
+python-multipart
 ruff
 pytest
 httpx

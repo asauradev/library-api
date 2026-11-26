@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <div class="container-fluid py-4">
+        <h1 class="display-5 fw-bold">Library API</h1>
+
+        <p class="col-md-8 fs-5">
+            Aplicación web para gestionar libros de una biblioteca.
+        </p>
+
+        <p>
+            Proyecto construido con FastAPI, MongoDB, Docker, Docker Compose,
+            Nginx, Jinja2 y Bootstrap.
+        </p>
+
+        <a href="/books" class="btn btn-primary btn-lg">
+            Gestionar libros
+        </a>
+
+        <a href="/docs" target="_blank" class="btn btn-outline-secondary btn-lg">
+            Ver API Swagger
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Backend</h2>
+                <p class="mb-0">
+                    API REST con FastAPI, validación con Pydantic y arquitectura por capas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Base de datos</h2>
+                <p class="mb-0">
+                    Persistencia con MongoDB usando el driver asíncrono Motor.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Despliegue</h2>
+                <p class="mb-0">
+                    Contenedores con Docker Compose y Nginx como proxy inverso.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

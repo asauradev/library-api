@@ -1,10 +1,12 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from app.api.v1.router import api_router
 from app.core.config import settings
 from app.database.mongodb import close_mongo_connection, connect_to_mongo
+from app.web.routes.book_pages import router as web_router
 
 
 @asynccontextmanager
@@ -21,8 +23,10 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
-@app.get("/", tags=["Health"])
+
+@app.get("/health", tags=["Health"])
 async def health_check():
     return {
         "status": "ok",
@@ -31,4 +35,5 @@ async def health_check():
     }
 
 
+app.include_router(web_router)
 app.include_router(api_router, prefix=settings.api_v1_prefix)
