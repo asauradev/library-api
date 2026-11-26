@@ -11,3 +11,4 @@ ruff
 pytest
 httpx
 pytest-asyncio
+uvicorn-worker

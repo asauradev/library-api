@@ -1,0 +1,53 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: library-api:1.0.0
+    container_name: library_api_prod
+    env_file:
+      - .env
+    environment:
+      WEB_CONCURRENCY: 2
+      GUNICORN_TIMEOUT: 60
+      GUNICORN_GRACEFUL_TIMEOUT: 30
+      GUNICORN_KEEPALIVE: 5
+      LOG_LEVEL: info
+    command: gunicorn app.main:app -c app/core/gunicorn_conf.py
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+    networks:
+      - library_network_prod
+
+  mongodb:
+    image: mongo:7
+    container_name: library_mongodb_prod
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongodb_data_prod:/data/db
+    networks:
+      - library_network_prod
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: library_nginx_prod
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+    networks:
+      - library_network_prod
+
+volumes:
+  mongodb_data_prod:
+
+networks:
+  library_network_prod:
+    driver: bridge
